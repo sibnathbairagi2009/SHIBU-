@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIBU </title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== PREMIUM RED-WHITE THEME ========== */
+:root {
+    --bg-primary: #180705;       /* Dark Base */
+    --bg-secondary: #690D0B;     /* Deep Red Overlay */
+    --accent: #E91815;           /* Bright Red Accent */
+    --text-primary: #FFFFFF;     /* Pure White for max contrast */
+    --text-secondary: #DAD0D0;   /* Soft Grayish White */
+    --card-bg: #1F0A08;          /* Slightly lighter than bg-primary */
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    --card-lift: 0 10px 25px rgba(233, 24, 21, 0.4);
+    --transition: all 0.3s ease;
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .logo-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .search-container {
+            flex-grow: 1;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: #f40612;
+        }
+
+        /* ========== HERO CAROUSEL ========== */
+        .hero {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            margin-top: 70px;
+            overflow: hidden;
+            z-index: 1000;
+            isolation: isolate;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+            display: flex;
+            align-items: center;
+            padding-left: 4rem;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-content {
+            max-width: 40%;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            border-radius: 8px;
+            z-index: 1002;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+            z-index: 1003;
+        }
+
+        .hero-nav-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .hero-nav-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 1003;
+        }
+
+        .hero-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hero-dot.active {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* ========== CONTENT SECTIONS ========== */
+        .content {
+            padding: 2rem;
+            margin-top: -100px;
+            position: relative;
+            z-index: 999;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-left: 0.5rem;
+        }
+
+        .section-row {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scrollbar-width: none;
+        }
+
+        .section-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            min-width: 200px;
+            width: 200px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-lift);
+        }
+
+        .card-poster {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .card-content {
+            padding: 1rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-description {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            height: 2.8rem;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 0.3rem;
+            font-size: 0.8rem;
+        }
+
+        /* ========== FEATURED & TRENDING ========== */
+        .featured-trending {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .featured-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .featured-trending {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* ========== TABS ========== */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            border-bottom: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ========== SEARCH RESULTS TAB ========== */
+        .search-results {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .search-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-group-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+            padding-bottom: 0.3rem;
+            border-bottom: 1px solid #444;
+        }
+
+        /* ========== LOADING & TOAST ========== */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            display: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 1rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2001;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ========== RESPONSIVE ADJUSTMENTS ========== */
+        @media (max-width: 1024px) {
+            .hero {
+                height: 50vh;
+            }
+            .hero-content {
+                max-width: 60%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                padding: 1rem;
+            }
+            .logo {
+                order: 1;
+            }
+            .search-container {
+                order: 3;
+                margin: 1rem 0 0;
+                width: 100%;
+            }
+            .btn {
+                order: 2;
+            }
+            .hero {
+                height: 40vh;
+                min-height: 300px;
+                margin-top: 90px;
+            }
+            .hero-content {
+                max-width: 80%;
+                padding: 1rem;
+                margin-left: 1rem;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .content {
+                margin-top: -50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 30vh;
+            }
+            .hero-content {
+                max-width: 90%;
+            }
+            .hero-title {
+                font-size: 1.5rem;
+            }
+            .hero-description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-text" id="logoText">🆂🅷🅸🅱🆄</div>
+            <div class="logo-subtitle" id="logoSubtitle">𝓒𝓻𝓮𝓪𝓽𝓮 𝓫𝔂 𝓢𝓲𝓫𝓷𝓪𝓽𝓱 𝓑𝓪𝓲𝓻𝓪𝓰𝓲</div>
+        </div>
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search..." aria-label="Search">
+        </div>
+        <button class="btn" id="openSiteBtn">𝗥𝗘𝗙𝗥𝗘𝗦𝗛</button>
+    </header>
+
+    <!-- Hero Carousel -->
+    <div class="hero" id="hero">
+        <!-- Slides will be injected here -->
+        <div class="hero-nav">
+            <button class="hero-nav-btn" id="prevSlide" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+            <button class="hero-nav-btn" id="nextSlide" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="hero-dots" id="heroDots"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content" id="content">
+        <!-- Tabs Navigation -->
+        <div class="tabs">
+            <div class="tab active" data-tab="content">Content</div>
+            <div class="tab" data-tab="search">Search Results</div>
+        </div>
+
+        <!-- Content Tab -->
+        <div id="content-tab" class="tab-content active">
+            <!-- Featured & Trending -->
+            <div class="featured-trending">
+                <div class="section">
+                    <h2 class="section-title">𝗙𝗘𝗔𝗧𝗨𝗥𝗘𝗗·.</h2>
+                    <div class="featured-container" id="featuredRow"></div>
+                </div>
+                <div class="section">
+                    <h2 class="section-title">𝗧𝗥𝗘𝗡𝗗𝗜𝗡𝗚</h2>
+                    <div class="section-row" id="trendingRow"></div>
+                </div>
+            </div>
+
+            <!-- Dynamic Sections -->
+            <div id="dynamicSections"></div>
+        </div>
+
+        <!-- Search Results Tab -->
+        <div id="search-tab" class="tab-content">
+            <div class="search-results" id="searchResults">
+                <p>Search for content to see results here.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script type="module">
+        // Firebase Configuration - Replace with your own config
+        const firebaseConfig = {
+      apiKey: "AIzaSyDcYcHWOuB0GEvfa8BKrtmqAKbEfvGsz8E",
+      authDomain: "shibu-website.firebaseapp.com",
+      databaseURL: "https://shibu-website-default-rtdb.firebaseio.com",
+      projectId: "shibu-website",
+      storageBucket: "shibu-website.firebasestorage.app",
+      messagingSenderId: "17767311806",
+      appId: "1:17767311806:web:124c268444b7aa7b0931ef",
+      measurementId: "G-SPH27FNTD2"
+    };
+
+        // To test this app temporarily, set these Firebase Realtime Database rules:
+        // {
+        //   "rules": {
+        //     ".read": true,
+        //     ".write": false
+        //   }
+        // }
+
+        // Firebase imports from CDN
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Global state
+        const state = {
+            siteConfig: null,
+            heroSlides: [],
+            sections: [],
+            featured: [],
+            trending: [],
+            searchResults: null,
+            currentSlide: 0,
+            slideInterval: null,
+            slideDuration: 5000 // 5 seconds
+        };
+
+        // DOM Elements
+        const elements = {
+            logoText: document.getElementById('logoText'),
+            logoSubtitle: document.getElementById('logoSubtitle'),
+            openSiteBtn: document.getElementById('openSiteBtn'),
+            searchInput: document.getElementById('searchInput'),
+            hero: document.getElementById('hero'),
+            heroDots: document.getElementById('heroDots'),
+            prevSlide: document.getElementById('prevSlide'),
+            nextSlide: document.getElementById('nextSlide'),
+            content: document.getElementById('content'),
+            featuredRow: document.getElementById('featuredRow'),
+            trendingRow: document.getElementById('trendingRow'),
+            dynamicSections: document.getElementById('dynamicSections'),
+            searchResults: document.getElementById('searchResults'),
+            loadingOverlay: document.getElementById('loadingOverlay'),
+            toast: document.getElementById('toast'),
+            tabs: document.querySelectorAll('.tab'),
+            tabContents: document.querySelectorAll('.tab-content')
+        };
+
+        // Helper Functions
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function(...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), wait);
+            };
+        }
+
+        function showLoading(show) {
+            elements.loadingOverlay.style.display = show ? 'flex' : 'none';
+        }
+
+        function showToast(message, duration = 3000) {
+            elements.toast.textContent = message;
+            elements.toast.classList.add('show');
+            setTimeout(() => {
+                elements.toast.classList.remove('show');
+            }, duration);
+        }
+
+        function imgOrPlaceholder(src, alt = '', className = '') {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = alt;
+            img.className = className;
+            img.loading = 'lazy';
+            img.onerror = () => {
+                img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120" fill="%23333"><rect width="200" height="120"/><text x="100" y="60" font-family="Arial" font-size="16" fill="%23666" text-anchor="middle" dominant-baseline="middle">No Image</text></svg>';
+            };
+            return img;
+        }
+
+        // Tab Switching
+        function setupTabs() {
+            elements.tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    elements.tabs.forEach(t => t.classList.remove('active'));
+                    elements.tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+        }
+
+        // Firebase Data Fetching
+        function setupFirebaseListeners() {
+            showLoading(true);
+
+            // Site Config
+            onValue(ref(db, 'siteConfig'), (snapshot) => {
+                state.siteConfig = snapshot.val();
+                updateSiteConfig();
+            }, (error) => {
+                showToast('Error loading site config');
+                console.error(error);
+            });
+
+            // Hero Slides
+            onValue(ref(db, 'heroSlides'), (snapshot) => {
+                const slidesData = snapshot.val();
+                state.heroSlides = Object.entries(slidesData || {})
+                    .map(([id, slide]) => ({ id, ...slide }))
+                    .filter(slide => slide.active)
+                    .sort((a, b) => (a.order || 0) - (b.order || 0))
+                    .slice(0, 6); // Limit to 6 slides
+                
+                renderHeroSlides();
+                if (state.heroSlides.length > 1) {
+                    startSlideInterval();
+                }
+            }, (error) => {
+                showToast('Error loading hero slides');
+                console.error(error);
+            });
+
+            // Sections
+            onValue(ref(db, 'sections'), (snapshot) => {
+                const sectionsData = snapshot.val();
+                state.sections = Object.entries(sectionsData || {})
+                    .map(([id, section]) => ({ id, ...section }))
+                    .filter(section => section.active)
+                    .sort((a, b) => (a.order || 0) - (b.order || 0));
+                
+                // Fetch items for each section
+                state.sections.forEach(section => {
+                    onValue(ref(db, `sections/${section.id}/items`), (itemsSnapshot) => {
+                        const itemsData = itemsSnapshot.val();
+                        section.items = Object.entries(itemsData || {})
+                            .map(([id, item]) => ({ id, ...item }))
+                            .filter(item => item.status !== 'inactive')
+                            .sort((a, b) => (a.order || 0) - (b.order || 0));
+                        
+                        renderSections();
+                    }, (error) => {
+                        showToast(`Error loading items for section ${section.title}`);
+                        console.error(error);
+                    });
+                });
+            }, (error) => {
+                showToast('Error loading sections');
+                console.error(error);
+            });
+
+            // Featured
+            onValue(ref(db, 'featured'), (snapshot) => {
+                const featuredData = snapshot.val();
+                state.featured = Object.entries(featuredData || {})
+                    .map(([id, item]) => ({ id, ...item }))
+                    .filter(item => item.status !== 'inactive')
+                    .sort((a, b) => (a.order || 0) - (b.order || 0))
+                    .slice(0, 10); // Limit to 10 featured items
+                
+                renderFeatured();
+            }, (error) => {
+                showToast('Error loading featured items');
+                console.error(error);
+            });
+
+            // Trending
+            onValue(ref(db, 'trending'), (snapshot) => {
+                const trendingData = snapshot.val();
+                state.trending = Object.entries(trendingData || {})
+                    .map(([id, item]) => ({ id, ...item }))
+                    .filter(item => item.status !== 'inactive')
+                    .sort((a, b) => (a.order || 0) - (b.order || 0))
+                    .slice(0, 10); // Limit to 10 trending items
+                
+                renderTrending();
+            }, (error) => {
+                showToast('Error loading trending items');
+                console.error(error);
+            });
+
+            // Hide loading when all data is loaded (simplified approach)
+            setTimeout(() => showLoading(false), 2000);
+        }
+
+        // UI Rendering Functions
+        function updateSiteConfig() {
+            if (!state.siteConfig) return;
+            
+            if (state.siteConfig.logoText) {
+                elements.logoText.textContent = state.siteConfig.logoText;
+            }
+            if (state.siteConfig.subtitle) {
+                elements.logoSubtitle.textContent = state.siteConfig.subtitle;
+            }
+            if (state.siteConfig.name) {
+                document.title = `${state.siteConfig.name} - SHIBU User Panel`;
+            }
+        }
+
+        function renderHeroSlides() {
+            elements.hero.innerHTML = '';
+            elements.heroDots.innerHTML = '';
+            
+            if (state.heroSlides.length === 0) {
+                // Fallback if no slides
+                const fallbackSlide = document.createElement('div');
+                fallbackSlide.className = 'hero-slide active';
+                fallbackSlide.style.background = 'linear-gradient(to right, #222, #444)';
+                fallbackSlide.innerHTML = `
+                    <div class="hero-content">
+                        <h1 class="hero-title">Welcome to SHIBU</h1>
+                        <p class="hero-description">No hero slides configured</p>
+                    </div>
+                `;
+                elements.hero.appendChild(fallbackSlide);
+                return;
+            }
+            
+            state.heroSlides.forEach((slide, index) => {
+                const slideEl = document.createElement('div');
+                slideEl.className = `hero-slide ${index === 0 ? 'active' : ''}`;
+                slideEl.style.backgroundImage = `url(${slide.image})`;
+                slideEl.innerHTML = `
+                    <div class="hero-content">
+                        <h1 class="hero-title">${escapeHtml(slide.title)}</h1>
+                        <p class="hero-description">${escapeHtml(slide.description)}</p>
+                        <button class="btn" onclick="window.open('${escapeHtml(slide.link)}', '_blank')">Open</button>
+                    </div>
+                `;
+                elements.hero.appendChild(slideEl);
+                
+                // Create dot navigation
+                const dot = document.createElement('div');
+                dot.className = `hero-dot ${index === 0 ? 'active' : ''}`;
+                dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+                dot.addEventListener('click', () => goToSlide(index));
+                elements.heroDots.appendChild(dot);
+            });
+        }
+
+        function renderFeatured() {
+            elements.featuredRow.innerHTML = '';
+            
+            if (state.featured.length === 0) {
+                elements.featuredRow.innerHTML = '<p style="color: var(--text-secondary); padding: 1rem;">No featured items available</p>';
+                return;
+            }
+            
+            state.featured.forEach(item => {
+                const card = createCard(item);
+                elements.featuredRow.appendChild(card);
+            });
+        }
+
+        function renderTrending() {
+            elements.trendingRow.innerHTML = '';
+            
+            if (state.trending.length === 0) {
+                elements.trendingRow.innerHTML = '<p style="color: var(--text-secondary); padding: 1rem;">No trending items available</p>';
+                return;
+            }
+            
+            state.trending.forEach(item => {
+                const card = createCard(item);
+                elements.trendingRow.appendChild(card);
+            });
+        }
+
+        function renderSections() {
+            elements.dynamicSections.innerHTML = '';
+            
+            state.sections.forEach(section => {
+                if (!section.items || section.items.length === 0) return;
+                
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'section';
+                sectionEl.innerHTML = `
+                    <h2 class="section-title">${escapeHtml(section.title)}</h2>
+                    <div class="section-row" id="section-${section.id}"></div>
+                `;
+                
+                const rowEl = sectionEl.querySelector(`#section-${section.id}`);
+                section.items.forEach(item => {
+                    const card = createCard(item);
+                    rowEl.appendChild(card);
+                });
+                
+                elements.dynamicSections.appendChild(sectionEl);
+            });
+        }
+
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            // Create poster container
+            const posterContainer = document.createElement('div');
+            posterContainer.className = 'card-poster';
+            
+            // Create image element with better error handling
+            const img = document.createElement('img');
+            if (item.poster || item.image) {
+                img.src = item.poster || item.image;
+                img.alt = item.title || '';
+                img.loading = 'lazy';
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.objectFit = 'cover';
+                img.onerror = function() {
+                    // If image fails to load, show placeholder
+                    this.onerror = null; // Prevent infinite loop
+                    this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120" fill="%23333"><rect width="200" height="120"/><text x="100" y="60" font-family="Arial" font-size="16" fill="%23666" text-anchor="middle" dominant-baseline="middle">No Image</text></svg>';
+                };
+                posterContainer.appendChild(img);
+            } else {
+                // If no poster provided, show placeholder immediately
+                posterContainer.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120" fill="#333"><rect width="200" height="120"/><text x="100" y="60" font-family="Arial" font-size="16" fill="#666" text-anchor="middle" dominant-baseline="middle">No Image</text></svg>';
+            }
+            
+            card.innerHTML = `
+                <div class="card-content">
+                    <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                    <p class="card-description">${escapeHtml(item.description || 'No description available')}</p>
+                    <button class="card-btn" onclick="window.open('${escapeHtml(item.link)}', '_blank')">Open</button>
+                </div>
+            `;
+            
+            card.insertBefore(posterContainer, card.firstChild);
+            return card;
+        }
+
+        function renderSearchResults(query) {
+            if (!query || query.trim() === '') {
+                elements.searchResults.innerHTML = '<p>Search for content to see results here.</p>';
+                return;
+            }
+            
+            const lowerQuery = query.toLowerCase();
+            const results = {
+                hero: [],
+                sections: {},
+                featured: [],
+                trending: []
+            };
+            
+            // Search hero slides
+            results.hero = state.heroSlides.filter(slide => 
+                slide.title.toLowerCase().includes(lowerQuery) || 
+                slide.description.toLowerCase().includes(lowerQuery)
+            );
+            
+            // Search sections and items
+            state.sections.forEach(section => {
+                const sectionResults = (section.items || []).filter(item => 
+                    item.title.toLowerCase().includes(lowerQuery) || 
+                    item.description.toLowerCase().includes(lowerQuery)
+                );
+                
+                if (sectionResults.length > 0) {
+                    results.sections[section.title] = sectionResults;
+                }
+            });
+            
+            // Search featured
+            results.featured = state.featured.filter(item => 
+                item.title.toLowerCase().includes(lowerQuery) || 
+                item.description.toLowerCase().includes(lowerQuery)
+            );
+            
+            // Search trending
+            results.trending = state.trending.filter(item => 
+                item.title.toLowerCase().includes(lowerQuery) || 
+                item.description.toLowerCase().includes(lowerQuery)
+            );
+            
+            state.searchResults = results;
+            
+            // Render results
+            elements.searchResults.innerHTML = '';
+            
+            if (results.hero.length === 0 && 
+                Object.keys(results.sections).length === 0 && 
+                results.featured.length === 0 && 
+                results.trending.length === 0) {
+                elements.searchResults.innerHTML = '<p>No results found for your search.</p>';
+                return;
+            }
+            
+            // Hero results
+            if (results.hero.length > 0) {
+                const group = document.createElement('div');
+                group.className = 'search-group';
+                group.innerHTML = '<h3 class="search-group-title">Hero Slides</h3>';
+                
+                results.hero.forEach(slide => {
+                    const item = document.createElement('div');
+                    item.className = 'card';
+                    item.style.width = '100%';
+                    item.style.marginBottom = '0.5rem';
+                    item.innerHTML = `
+                        <div style="display: flex; gap: 1rem; padding: 1rem;">
+                            <div style="flex: 0 0 100px;">
+                                <img src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.title)}" style="width: 100%; height: auto;" loading="lazy" onerror="this.style.display='none'">
+                            </div>
+                            <div style="flex: 1;">
+                                <h4 style="margin-bottom: 0.5rem;">${escapeHtml(slide.title)}</h4>
+                                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">${escapeHtml(slide.description)}</p>
+                                <button class="btn" onclick="window.open('${escapeHtml(slide.link)}', '_blank')" style="padding: 0.3rem 0.5rem; font-size: 0.8rem;">Open</button>
+                            </div>
+                        </div>
+                    `;
+                    group.appendChild(item);
+                });
+                
+                elements.searchResults.appendChild(group);
+            }
+            
+            // Section results
+            Object.entries(results.sections).forEach(([sectionTitle, items]) => {
+                const group = document.createElement('div');
+                group.className = 'search-group';
+                group.innerHTML = `<h3 class="search-group-title">${escapeHtml(sectionTitle)}</h3>`;
+                
+                items.forEach(item => {
+                    const card = createCard(item);
+                    card.style.minWidth = '100%';
+                    card.style.width = '100%';
+                    card.style.marginBottom = '0.5rem';
+                    group.appendChild(card);
+                });
+                
+                elements.searchResults.appendChild(group);
+            });
+            
+            // Featured results
+            if (results.featured.length > 0) {
+                const group = document.createElement('div');
+                group.className = 'search-group';
+                group.innerHTML = '<h3 class="search-group-title">Featured</h3>';
+                
+                results.featured.forEach(item => {
+                    const card = createCard(item);
+                    card.style.minWidth = '100%';
+                    card.style.width = '100%';
+                    card.style.marginBottom = '0.5rem';
+                    group.appendChild(card);
+                });
+                
+                elements.searchResults.appendChild(group);
+            }
+            
+            // Trending results
+            if (results.trending.length > 0) {
+                const group = document.createElement('div');
+                group.className = 'search-group';
+                group.innerHTML = '<h3 class="search-group-title">Trending</h3>';
+                
+                results.trending.forEach(item => {
+                    const card = createCard(item);
+                    card.style.minWidth = '100%';
+                    card.style.width = '100%';
+                    card.style.marginBottom = '0.5rem';
+                    group.appendChild(card);
+                });
+                
+                elements.searchResults.appendChild(group);
+            }
+            
+            // Switch to search tab
+            document.querySelector('.tab[data-tab="search"]').click();
+        }
+
+        // Carousel Functions
+        function startSlideInterval() {
+            if (state.slideInterval) clearInterval(state.slideInterval);
+            if (state.heroSlides.length <= 1) return;
+            
+            state.slideInterval = setInterval(() => {
+                goToSlide((state.currentSlide + 1) % state.heroSlides.length);
+            }, state.slideDuration);
+        }
+
+        function goToSlide(index) {
+            if (index < 0 || index >= state.heroSlides.length) return;
+            
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            
+            slides[state.currentSlide].classList.remove('active');
+            dots[state.currentSlide].classList.remove('active');
+            
+            state.currentSlide = index;
+            
+            slides[state.currentSlide].classList.add('active');
+            dots[state.currentSlide].classList.add('active');
+            
+            // Restart interval
+            startSlideInterval();
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Carousel navigation
+            elements.prevSlide.addEventListener('click', () => {
+                goToSlide((state.currentSlide - 1 + state.heroSlides.length) % state.heroSlides.length);
+            });
+            
+            elements.nextSlide.addEventListener('click', () => {
+                goToSlide((state.currentSlide + 1) % state.heroSlides.length);
+            });
+            
+            // Keyboard navigation for carousel
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    goToSlide((state.currentSlide - 1 + state.heroSlides.length) % state.heroSlides.length);
+                } else if (e.key === 'ArrowRight') {
+                    goToSlide((state.currentSlide + 1) % state.heroSlides.length);
+                }
+            });
+            
+            // Pause carousel on hover
+            elements.hero.addEventListener('mouseenter', () => {
+                if (state.slideInterval) clearInterval(state.slideInterval);
+            });
+            
+            elements.hero.addEventListener('mouseleave', () => {
+                startSlideInterval();
+            });
+            
+            // Search functionality
+            elements.searchInput.addEventListener('input', debounce(() => {
+                renderSearchResults(elements.searchInput.value.trim());
+            }, 300));
+            
+            // Open site button
+            elements.openSiteBtn.addEventListener('click', () => {
+                // In a real implementation, this would open the main site
+                showToast('Opening main site...');
+            });
+        }
+
+        // Initialize
+        function init() {
+            setupTabs();
+            setupFirebaseListeners();
+            setupEventListeners();
+            
+            // Expose state for debugging
+            window._SHIBU = {
+                state,
+                elements,
+                helpers: {
+                    escapeHtml,
+                    debounce,
+                    showLoading,
+                    showToast,
+                    imgOrPlaceholder
+                }
+            };
+        }
+
+        // Start the app
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
